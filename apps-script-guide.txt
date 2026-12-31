@@ -1,0 +1,100 @@
+러비오토봇 v5.1 · 구글 시트 자동 올리기 — Apps Script 복붙 안내
+============================================================
+
+■ 이게 뭐예요?
+러비오토봇 결과 화면의 [📤 구글 시트로 바로 보내기] 버튼을 누르면,
+아래 코드가 붙어 있는 구글 시트 맨 아래에 새 줄이 한 줄 추가돼요.
+계정(시트)마다 한 번씩 코드를 붙여 넣고 배포해요.
+  · daitdashop 시트     ← 4컷 기획 결과 (계정: daitdashop)
+  · everydayqueen 시트  ← 4컷 기획 결과 (계정: everydayqueen)
+  · Happytripbot 시트   ← 4컷 기획 결과 (계정: Happytripbot) + ✈️ 여행·숙소 특가 결과
+
+■ 3단계로 끝내요
+[1단계] 구글 시트에서 Apps Script 열기
+  1) 줄을 받을 구글 시트를 엽니다.
+  2) 위쪽 메뉴 [확장 프로그램] → [Apps Script]를 누릅니다.
+  3) 새 창에 있는 기존 코드(예: function myFunction() {})를 모두 지우고,
+     아래 ‘━━ 복사할 코드 ━━’와 ‘━━ 코드 끝 ━━’ 사이의 코드 전체를 그대로 붙여 넣습니다.
+  4) 왼쪽 위 💾 저장(또는 Ctrl+S / ⌘+S)을 누릅니다.
+
+[2단계] 웹 앱으로 배포하기
+  5) 오른쪽 위 [배포] → [새 배포]를 누릅니다.
+  6) 왼쪽 톱니바퀴 ⚙ [유형 선택] → [웹 앱]을 고릅니다.
+  7) 아래처럼 채웁니다.
+     · 설명: 러비오토봇 시트 자동 올리기 (아무 글자나 OK)
+     · 다음 사용자로 실행: ‘나’ (시트 주인 계정)
+     · 액세스 권한이 있는 사용자: ‘모든 사용자’  ← 꼭 ‘모든 사용자’여야 앱에서 보낼 수 있어요
+  8) [배포]를 누릅니다. 처음이면 권한 승인 창이 떠요.
+     계정 선택 → [고급] → [안전하지 않은 페이지로 이동(계속)] → [허용]
+     (이 코드는 내 시트에 한 줄 추가만 해요. 다른 곳으로 아무것도 보내지 않아요.)
+  9) [웹 앱 URL]이 나오면 [복사]를 누릅니다.
+     → https://script.google.com/macros/s/....../exec 모양의 주소예요.
+
+[3단계] 러비오토봇에 연결하고 쓰기
+ 10) 러비오토봇 → 아래 [🔌 연동 설정] 탭 → [📊 구글 시트 자동 올리기] 칸에서
+     해당 계정 칸에 9)에서 복사한 주소를 붙여 넣습니다. (붙여 넣으면 바로 저장돼요)
+ 11) 결과 화면의 [4. 구글 시트 한 줄] 카드에서 [📤 구글 시트로 바로 보내기]를 누릅니다.
+     · 4컷 기획 → 그 기획의 계정 시트로 전송 (daitdashop / everydayqueen / Happytripbot)
+     · 여행·숙소 특가 → Happytripbot 시트로 전송
+ 12) “전송 요청을 보냈어요! 구글 시트에서 새 줄이 들어갔는지 확인해 주세요.”가 뜨면
+     구글 시트를 열어 새 줄이 들어갔는지 확인하세요.
+     ※ 브라우저 보안 규칙(no-cors) 때문에 앱은 시트에 실제로 들어갔는지 직접 확인하지 못해요.
+       그래서 ‘보냈다’가 아니라 ‘전송 요청을 보냈다’고 안내해요. 꼭 시트에서 확인해 주세요.
+
+■ 시트 첫 줄(제목) 추천 — 직접 첫 줄에 적어 두면 보기 편해요
+  · 4컷 기획: 번호 / 제품명 / 카테고리 / 가격 / 제휴 링크 / 플랫폼(쿠팡이 아닐 때)
+  · 여행·숙소 특가: 유형 / 숙소명 / 판매 기간 / 투숙 기간 / 정가 / 특가 / 할인율 / DM 키워드 / 예약 링크
+  (새 줄은 항상 맨 아래에 추가돼요.)
+
+■ 안 될 때 확인할 것
+  · 아무 줄도 안 생겨요 → [배포 관리] → 수정(연필) → ‘액세스 권한이 있는 사용자’를
+    ‘모든 사용자’로 바꿔 새 버전으로 배포하세요.
+  · 코드를 고쳤어요 → [배포] → [배포 관리] → 연필(수정) → 버전 ‘새 버전’ → [배포].
+  · ‘전송하지 못했어요’가 떠요 → 인터넷 연결과, 연동 설정에 넣은 주소가 …/exec로 끝나는지 확인하세요.
+  · 주소를 다시 붙여 넣었어요 → [배포] → [배포 관리]에서 나오는 [웹 앱 URL]을 그대로 복사했는지 확인하세요.
+  · 시트 탭이 여러 개예요 → [확장 프로그램 → Apps Script]를 연 시트의 첫 번째 탭에 추가돼요.
+    다른 탭에 넣고 싶으면 코드의 getActiveSheet()를 getSheetByName('탭이름')으로 바꿔 주세요.
+
+━━ 복사할 코드 ━━
+/**
+ * 러비오토봇 v5.1 — 구글 시트 자동 올리기 (Apps Script)
+ * 사용법: 구글 시트 → 확장 프로그램 → Apps Script → 이 코드 전체 붙여 넣기 → 저장
+ *        → 배포 → 새 배포 → 유형: 웹 앱 → 실행: 나 → 액세스: 모든 사용자 → 배포
+ * 러비오토봇이 { "row": [...], "sheetLine": "a,b,c" } 를 POST로 보내면
+ * 현재 시트 맨 아래에 새 줄을 한 줄 추가합니다.
+ */
+function doPost(e) {
+  try {
+    var body = (e && e.postData && e.postData.contents) ? e.postData.contents : '';
+    var data = JSON.parse(body || '{}');
+    var row = null;
+    if (Array.isArray(data.row) && data.row.length) {
+      row = data.row;
+    } else if (typeof data.sheetLine === 'string' && data.sheetLine.replace(/\s/g, '')) {
+      row = data.sheetLine.split(',');
+    }
+    if (!row || !row.length) {
+      return jsonOut_({ ok: false, error: 'row 없음' });
+    }
+    // 시트 한 칸 글자 수 제한(5만 자)에 걸리지 않게 아주 긴 값만 잘라 둡니다.
+    row = row.map(function (v) { return String(v == null ? '' : v).slice(0, 49000); });
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    sheet.appendRow(row);
+    return jsonOut_({ ok: true, appended: row.length });
+  } catch (err) {
+    return jsonOut_({ ok: false, error: String(err) });
+  }
+}
+
+function doGet() {
+  return ContentService
+    .createTextOutput('러비오토봇 구글 시트 웹앱이 열려 있어요. 시트에 줄을 넣으려면 러비오토봇에서 보내 주세요.')
+    .setMimeType(ContentService.MimeType.TEXT);
+}
+
+function jsonOut_(obj) {
+  return ContentService
+    .createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+━━ 코드 끝 ━━

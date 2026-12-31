@@ -1,0 +1,16 @@
+{
+  "name": "러비오토봇",
+  "short_name": "러비오토봇",
+  "description": "레퍼런스 링크로 4컷 3D 클레이 기획·큰 자막·캡션·시트 한 줄을 만들고, 숙소명을 숨긴 여행·숙소 특가 카드뉴스 6장 문구·DM 템플릿과 쿠팡 파트너스·토스쇼핑·네이버 브랜드커넥트·여행·숙박 수익을 직접 기록해 한눈에 비교하는 추가비용 0원 독립 웹앱 러비오토봇 v5.1 — 레퍼런스 최대 5개·이미지 최대 6장·Happytripbot 계정·구글 시트로 바로 보내기",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF4E8",
+  "theme_color": "#172A46",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
